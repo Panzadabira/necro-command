@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Necro Command – Gestore non morti</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0f0d14;--card:#1a1724;--card2:#231f31;--line:#332d47;--txt:#e9e6f2;--mut:#9b94b3;--acc:#7CFC9A;--acc2:#b57cff;--bad:#ff6b7a;--warn:#ffcf5a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(#0f0d14 85%,#0f0d1400);padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+h1{font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1 span.s{color:var(--acc)}
+.bar-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar-top label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+input,select,textarea{background:#120f1b;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;min-width:0}
+input[type=number]{width:76px}
+textarea{width:100%;min-height:90px}
+button{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:active{transform:scale(.97)}
+button.p{background:var(--acc);color:#0b150e;border-color:var(--acc);font-weight:700}
+button.v{background:var(--acc2);color:#150a26;border-color:var(--acc2);font-weight:700}
+button.d{background:#3a1820;border-color:#6b2a37;color:#ffb3bd}
+button.sm{min-height:36px;padding:6px 10px;font-size:14px}
+main{padding:0 12px;display:grid;gap:12px;max-width:900px;margin:0 auto}
+@media(min-width:760px){main.grid{grid-template-columns:1fr 1fr;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:10px}
+.card.done{opacity:.45}
+.card.horde{border-color:#4a3a78;background:linear-gradient(160deg,#1f1a31,#1a1724)}
+.card.dead{opacity:.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.title{font-weight:700;font-size:18px}
+.mut{color:var(--mut);font-size:13px}
+.tag{font-size:12px;background:#2a2340;border-radius:99px;padding:2px 8px;color:#cfc3f5}
+.hp{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#0c0a12;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:14px;min-height:40px}
+.chip small{display:block;color:var(--mut);font-size:11px}
+.chip.x{opacity:.4;text-decoration:line-through}
+.res{background:#10200f;border:1px solid #28502a;border-radius:12px;padding:8px 10px;font-size:14px}
+.res b{color:var(--acc)}
+.sv{font-size:13px;color:var(--warn);background:#2a2208;border-radius:8px;padding:4px 8px}
+.rolls{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.r{padding:3px 8px;border-radius:8px;font-size:13px;font-variant-numeric:tabular-nums;background:#2a1a1f;color:#ff9aa6}
+.r.h{background:#17301b;color:#8dffa8}
+.r.c{background:#4a3b0a;color:var(--warn);font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0c0a12ee;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;border-radius:0;background:none;min-height:58px;color:var(--mut);font-size:13px}
+nav button.on{color:var(--acc);font-weight:700}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:10}
+#modal.on{display:flex}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:16px calc(16px) calc(16px + env(safe-area-inset-bottom));width:100%;max-width:640px;max-height:92vh;overflow:auto;display:grid;gap:10px}
+.sheet h2{margin:0;font-size:18px}
+.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.f2 input{width:100%}
+.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tpl button{text-align:left;line-height:1.2}
+.tpl button.on{border-color:var(--acc);background:#16301f}
+.log div{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));background:#2b2150;border:1px solid var(--acc2);padding:10px 14px;border-radius:12px;z-index:20;display:none;max-width:90vw}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>☠ <span class="s">Necro Command</span></span><span class="row"><button class="sm" data-act="undo" title="Annulla">↶</button><button class="sm" data-act="settings">⚙</button></span></h1>
+  <div class="bar-top" id="topbar"></div>
+</header>
+<main id="app"></main>
+<nav>
+  <button data-act="tab" data-t="turn">⚔<br>Turno</button>
+  <button data-act="tab" data-t="roster">🦴<br>Roster</button>
+  <button data-act="tab" data-t="log">📜<br>Registro</button>
+</nav>
+<div id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+
+<script>
+const TEMPLATES=[
+ {k:'skel',name:'Scheletro',plural:'Scheletri',e:'💀',ac:13,hp:13,speed:'9 m',atks:[{n:'Spada corta',b:4,d:'1d6+2',t:'perforante'},{n:'Arco corto',b:4,d:'1d6+2',t:'perforante'}],notes:'Vulnerabile al contundente.'},
+ {k:'zomb',name:'Zombi',plural:'Zombi',e:'🧟',ac:8,hp:22,speed:'6 m',fort:1,atks:[{n:'Schianto',b:3,d:'1d6+1',t:'contundente'}],notes:'Fortitudine non morta: a 0 PF TS COS CD 5+danno per restare a 1 PF (non vale per radioso o critico).'},
+ {k:'ghoul',name:'Ghoul',plural:'Ghoul',e:'🍖',ac:12,hp:22,speed:'9 m',atks:[{n:'Morso',b:2,d:'2d6+2',t:'perforante'},{n:'Artigli',b:4,d:'2d4+2',t:'tagliente',s:'TS COS CD 10 o paralizzato (1 min, ripete il TS a fine turno)'}],notes:''},
+ {k:'ghast',name:'Ghast',plural:'Ghast',e:'☣',ac:13,hp:36,speed:'9 m',atks:[{n:'Morso',b:3,d:'2d8+3',t:'perforante'},{n:'Artigli',b:5,d:'2d6+3',t:'tagliente',s:'TS COS CD 10 o paralizzato (1 min, ripete il TS a fine turno)'}],notes:'Fetore: CD 10 COS entro 1,5 m.'},
+ {k:'shadow',name:'Ombra',plural:'Ombre',e:'🌑',ac:12,hp:16,speed:'12 m',atks:[{n:'Risucchio di forza',b:4,d:'2d6+2',t:'necrotico, FOR -1d4 al bersaglio'}],notes:'Furtività, vulnerabile al radioso.'},
+ {k:'spec',name:'Spettro',plural:'Spettri',e:'👻',ac:12,hp:22,speed:'volo 15 m',atks:[{n:'Risucchio vitale',b:4,d:'3d6',t:'necrotico',w:false,s:'TS COS CD 10 o PF max ridotti'}],notes:'Incorporeo.'},
+ {k:'wight',name:'Wight',plural:'Wight',e:'⚔',ac:14,hp:45,speed:'9 m',atks:[{n:'Spada lunga',b:4,d:'1d8+2',t:'tagliente'},{n:'Arco lungo',b:4,d:'1d8+2',t:'perforante'},{n:'Risucchio vitale',b:4,d:'1d6+2',t:'necrotico',s:'TS COS CD 13 o PF max ridotti'}],notes:'Multiattacco: 2 spada lunga o arco, oppure 1 risucchio.'},
+ {k:'mummy',name:'Mummia',plural:'Mummie',e:'🩹',ac:11,hp:58,speed:'6 m',atks:[{n:'Pugno marcescente',b:5,d:'2d6+3',t:'contundente + necrotico',s:'TS COS CD 12 o maledizione della putrefazione'}],notes:'Vulnerabile al fuoco.'},
+ {k:'wraith',name:'Wraith',plural:'Wraith',e:'🕯',ac:13,hp:67,speed:'volo 18 m',atks:[{n:'Tocco risucchiante',b:6,d:'4d8+3',t:'necrotico',s:'TS COS CD 14 o PF max ridotti'}],notes:'Incorporeo.'},
+ {k:'cust',name:'Personalizzato',plural:'Personalizzati',e:'✦',ac:12,hp:10,speed:'9 m',atks:[{n:'Attacco',b:3,d:'1d6+1',t:''}],notes:''}
+];
+const KEY='necro-cmd-v1';
+// Valori iniziali: Mago 7, Scuola di Necromanzia, Servitori non morti (+7 PF max, +3 danni arma). Modificabili in ⚙
+let S={units:[],round:1,crit:false,thralls:true,dmgBonus:3,hpBonus:7,groupActed:{},log:[],char:{name:'',total:7,wiz:7,sub:'Scuola di Necromanzia',prof:3},sumSlot:3,sumExtra:1,sumOver:''};
+const maxSum=()=>S.sumOver!==''&&S.sumOver!=null?+S.sumOver:null;
+const sumBanner=()=>{const n=S.units.filter(u=>u.hp>0).length,m=maxSum(),over=m!=null&&n>m;return`<div class="card" style="grid-column:1/-1;${over?'border-color:var(--bad)':''}"><div class="row"><span class="title">Evocati vivi: <span style="color:${over?'var(--bad)':'var(--acc)'}">${n}${m!=null?' / '+m:''}</span></span><span class="sp"></span>${S.char?`<span class="tag">${esc(S.char.name||'PG')} · Mago ${S.char.wiz}</span>`:''}</div>${S.thralls?`<div class="mut">⚡ Servitori non morti attivi: <b>+${S.hpBonus} PF</b> massimi alla creazione · <b>+${S.dmgBonus}</b> ai danni con arma</div>`:''}${over?`<div class="mut" style="color:var(--bad)">${n-m} oltre il limite che hai impostato.</div>`:''}</div>`};
+let tab='turn',hist=[],res={},selAtk={};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const byId=id=>S.units.find(u=>u.id===id);
+const alive=u=>u.hp>0;
+function snap(){hist.push(JSON.stringify({units:S.units,groupActed:S.groupActed}));if(hist.length>30)hist.shift()}
+function log(t){S.log.unshift(`R${S.round} · ${t}`);S.log=S.log.slice(0,150)}
+function toast(t,ms=3500){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',ms)}
+
+// --- dadi
+const rnd=n=>1+Math.floor(Math.random()*n);
+function rollDice(expr,crit){let tot=0;String(expr).replace(/\s/g,'').split(/(?=[+-])/).forEach(t=>{if(!t)return;const m=t.match(/^([+-]?)(\d*)d(\d+)$/);if(m){const n=(+m[2]||1)*(crit?2:1),s=m[1]==='-'?-1:1;let sum=0;for(let i=0;i<n;i++)sum+=rnd(+m[3]);tot+=s*sum}else{const v=parseInt(t,10);if(!isNaN(v))tot+=v}});return tot}
+const dmgExpr=a=>a.d+(S.dmgBonus&&a.w!==false?'+'+S.dmgBonus:'');
+function avgOf(expr){let t=0;String(expr).replace(/\s/g,'').split(/(?=[+-])/).forEach(x=>{if(!x)return;const m=x.match(/^([+-]?)(\d*)d(\d+)$/);if(m){t+=(m[1]==='-'?-1:1)*(+m[2]||1)*(S.crit?2:1)*(+m[3]+1)/2}else{const v=parseInt(x,10);if(!isNaN(v))t+=v}});return Math.round(t*10)/10}
+
+// --- azioni su PF
+function hurt(u,amt){const was=u.hp;u.hp=Math.max(0,Math.min(u.max,u.hp+amt));if(was>0&&u.hp===0&&u.fort)return` ${u.name}: Fortitudine non morta (TS COS CD ${5+Math.abs(amt)})`;return''}
+const groups=()=>[...new Set(S.units.filter(u=>u.group).map(u=>u.group))];
+
+// --- render
+function bar(u){const p=Math.max(0,u.hp/u.max*100),c=p>60?'#4ade80':p>30?'#facc15':'#f87171';return`<div class="bar"><i style="width:${p}%;background:${c}"></i></div>`}
+function topbar(){$('#topbar').innerHTML=tab!=='turn'?`<span class="mut">Round ${S.round}</span>`:`
+ <label>Round<b style="font-size:18px">${S.round}</b></label>
+ <button class="sm" data-act="newround">Nuovo round ↻</button>
+ <label style="flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--txt)"><input type="checkbox" id="gcrit" ${S.crit?'checked':''} style="width:22px;height:22px">Critico (dadi doppi)</label>`}
+function atkBtns(u){return u.atks.map((a,i)=>`<button class="v" data-act="atk" data-id="${u.id}" data-i="${i}">🎲 ${esc(a.n)}<br><small>${esc(dmgExpr(a))} · media ${avgOf(dmgExpr(a))}</small></button>`).join('')}
+const svLines=atks=>atks.filter(a=>a.s).map(a=>`<div class="sv">🛡 ${esc(a.n)}: ${esc(a.s)}</div>`).join('');
+function soloCard(u){const done=u.acted,dead=!alive(u);
+ return`<div class="card ${done?'done':''} ${dead?'dead':''}">
+ <div class="row"><span class="title">${u.e||''} ${esc(u.name)}</span><span class="sp"></span><span class="tag">CA ${u.ac}</span><span class="tag">${esc(u.speed)}</span></div>
+ <div class="row" data-act="hp" data-id="${u.id}" style="cursor:pointer"><span class="hp">${u.hp}<span class="mut"> / ${u.max} PF</span></span><span class="sp"></span><button class="sm">± PF</button></div>${bar(u)}
+ ${dead?`<div class="row"><b style="color:var(--bad)">Distrutto</b><button class="sm" data-act="revive" data-id="${u.id}">Rialza</button></div>`:`<div class="row">${atkBtns(u)}</div>${svLines(u.atks)}`}
+ ${res[u.id]?`<div class="res">${res[u.id]}</div>`:''}
+ ${u.notes?`<div class="mut">${esc(u.notes)}</div>`:''}
+ <div class="row"><button class="sm" data-act="done-unit" data-id="${u.id}">${done?'↺ Riattiva':'✔ Fatto'}</button><button class="sm" data-act="edit" data-id="${u.id}">✎</button></div></div>`}
+function hordeRes(g){const r=res['g:'+g];if(!r)return'';let tot=0;const chips=r.dmgs.map((x,k)=>{if(!r.off[k])tot+=x;return`<span class="r h" data-act="chip" data-g="${esc(g)}" data-k="${k}" style="cursor:pointer;${r.off[k]?'text-decoration:line-through;opacity:.45':''}">${x}</span>`}).join('');
+ return`<b>${esc(r.nm)}</b> · ${esc(r.expr)}${r.crit?' · critico':''}<div class="rolls">${chips}</div>Danni totali: <b style="color:var(--acc);font-size:22px">${tot}</b>${r.s?`<div class="sv">🛡 ${esc(r.s)}</div>`:''}<div class="mut">Tocca un numero per escluderlo (colpo mancato).</div>`}
+function hordeCard(g){const m=S.units.filter(u=>u.group===g),al=m.filter(alive),done=!!S.groupActed[g],lead=al[0]||m[0];
+ const opts=(lead?lead.atks:[]).map((a,i)=>`<option value="${i}"${(selAtk[g]||0)===i?' selected':''}>${esc(a.n)} · ${esc(dmgExpr(a))}</option>`).join('');
+ const r=res['g:'+g];
+ return`<div class="card horde ${done?'done':''}">
+ <div class="row"><span class="title">${lead?.e||'☠'} ${esc(g)} ×${al.length}</span><span class="tag">ORDA</span><span class="sp"></span><span class="tag">CA ${lead?.ac??'-'}</span><span class="tag">${al.length}/${m.length} vivi</span></div>
+ <div class="row"><select id="hs-${esc(g)}" style="flex:1">${opts}</select><button class="p" data-act="horde-atk" data-g="${esc(g)}"${al.length?'':' disabled'}>🎲 Tira danni di tutti</button></div>
+ ${svLines(lead?lead.atks:[])}
+ ${r?`<div class="res">${hordeRes(g)}</div>`:''}
+ <div class="chips">${m.map((u,i)=>`<div class="chip ${alive(u)?'':'x'}" data-act="hp" data-id="${u.id}"><b>#${i+1}</b> ${u.hp}/${u.max}<small>tocca per PF</small></div>`).join('')}</div>
+ <div class="row"><button class="sm d" data-act="hp-group" data-g="${esc(g)}">💥 Danno a tutti</button><button class="sm" data-act="done-group" data-g="${esc(g)}">${done?'↺ Riattiva':'✔ Fatto'}</button></div></div>`}
+function viewTurn(){const gs=groups();const items=[];
+ const _b=S.units.length?sumBanner():'';
+ gs.forEach(g=>items.push({done:!!S.groupActed[g],h:hordeCard(g)}));
+ S.units.filter(u=>!u.group).forEach(u=>items.push({done:u.acted,h:soloCard(u)}));
+ if(!items.length)return`<div class="card"><div class="title">Nessun non morto 💤</div><div class="mut">Vai su Roster e aggiungi le tue evocazioni.</div><button class="p" data-act="add">+ Evoca non morti</button></div>`;
+ return _b+items.filter(i=>!i.done).concat(items.filter(i=>i.done)).map(i=>i.h).join('')}
+function viewRoster(){const tot=S.units.filter(alive).length;
+ return sumBanner()+`<div class="card"><div class="row"><span class="title">Evocati: ${tot} vivi / ${S.units.length}</span><span class="sp"></span><button class="p" data-act="add">+ Evoca</button></div>
+ <div class="row"><button class="sm d" data-act="clear-dead">Rimuovi distrutti</button><button class="sm d" data-act="clear-all">Congeda tutti</button></div></div>`+
+ S.units.map(u=>`<div class="card ${alive(u)?'':'dead'}"><div class="row"><span class="title">${u.e||''} ${esc(u.name)}</span>${u.group?`<span class="tag">${esc(u.group)}</span>`:''}<span class="sp"></span><span class="hp">${u.hp}/${u.max}</span></div>${bar(u)}<div class="row"><button class="sm" data-act="hp" data-id="${u.id}">± PF</button><button class="sm" data-act="edit" data-id="${u.id}">✎ Modifica</button><button class="sm d" data-act="del" data-id="${u.id}">✕</button></div></div>`).join('')}
+function viewLog(){return`<div class="card"><div class="row"><span class="title">Registro</span><span class="sp"></span><button class="sm d" data-act="clear-log">Svuota</button></div><div class="log">${S.log.map(l=>`<div>${esc(l)}</div>`).join('')||'<span class="mut">Ancora nulla.</span>'}</div></div>`}
+function render(){topbar();const app=$('#app');app.className=tab==='turn'?'grid':'';app.innerHTML=tab==='turn'?viewTurn():tab==='roster'?viewRoster():viewLog();
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));save()}
+
+// --- modali
+function modal(h){$('#sheet').innerHTML=h;$('#modal').classList.add('on')}
+function close(){$('#modal').classList.remove('on')}
+function mHp(id){const u=byId(id);modal(`<h2>${esc(u.name)} — ${u.hp}/${u.max} PF</h2>
+ <input type="number" id="amt" inputmode="numeric" placeholder="Quantità" style="width:100%;font-size:22px">
+ <div class="row">${[1,2,3,5,8,10].map(n=>`<button class="sm" data-act="q" data-n="${n}">${n}</button>`).join('')}</div>
+ <div class="row"><button class="d sp" data-act="hp-do" data-id="${id}" data-s="-1">Danno</button><button class="p sp" data-act="hp-do" data-id="${id}" data-s="1">Cura</button></div>
+ <button data-act="close">Chiudi</button>`);$('#amt').focus()}
+function mHpG(g){modal(`<h2>Danno/cura a tutta l'orda: ${esc(g)}</h2><div class="mut">Applicato a ogni membro vivo (es. palla di fuoco: ognuno ha il suo tiro salvezza, usa il valore pieno o dimezzato).</div>
+ <input type="number" id="amt" inputmode="numeric" placeholder="Quantità" style="width:100%;font-size:22px">
+ <div class="row"><button class="d sp" data-act="hpg-do" data-g="${esc(g)}" data-s="-1">Danno a tutti</button><button class="p sp" data-act="hpg-do" data-g="${esc(g)}" data-s="1">Cura tutti</button></div><button data-act="close">Chiudi</button>`);$('#amt').focus()}
+let selTpl='skel';
+function mAdd(){modal(`<h2>Evoca non morti</h2><div class="tpl">${TEMPLATES.map(t=>`<button data-act="tpl" data-k="${t.k}" class="${t.k===selTpl?'on':''}">${t.e} <b>${t.name}</b><br><small class="mut">CA ${t.ac} · ${t.hp} PF</small></button>`).join('')}</div>
+ <div class="f2"><div class="f">Quantità<input type="number" id="a-n" value="1" min="1" max="30" inputmode="numeric"></div><div class="f">Gruppo/Orda (opz.)<input id="a-g" placeholder="auto se &gt;1"></div></div>
+ <div class="mut">Bonus PF dai Servitori non morti: +${S.hpBonus} ciascuno (si imposta in ⚙).</div>
+ <div class="row"><button class="p sp" data-act="add-do">Evoca</button><button data-act="close">Annulla</button></div>`)}
+function mEdit(id){const u=byId(id),at=u.atks.map(a=>`${a.n}|${a.b}|${a.d}|${a.t||''}|${a.s||''}`).join('\n');
+ modal(`<h2>Modifica ${esc(u.name)}</h2>
+ <div class="f">Nome<input id="e-name" value="${esc(u.name)}"></div>
+ <div class="f">Gruppo/Orda (vuoto = singolo)<input id="e-group" value="${esc(u.group||'')}"></div>
+ <div class="f2"><div class="f">CA<input type="number" id="e-ac" value="${u.ac}"></div><div class="f">PF max<input type="number" id="e-max" value="${u.max}"></div><div class="f">PF attuali<input type="number" id="e-hp" value="${u.hp}"></div><div class="f">Velocità<input id="e-sp" value="${esc(u.speed)}"></div></div>
+ <div class="f">Attacchi, uno per riga: Nome|bonus|dadi|tipo|tiro salvezza<textarea id="e-atks">${esc(at)}</textarea></div>
+ <div class="f">Note<input id="e-notes" value="${esc(u.notes||'')}"></div>
+ <div class="row"><button class="p sp" data-act="save-edit" data-id="${id}">Salva</button><button data-act="close">Annulla</button></div>`)}
+function mSet(){modal(`<h2>Impostazioni negromante</h2>
+ <div class="f">Limite evocati (opzionale)<div class="mut">Se vuoi un promemoria sul numero massimo, scrivilo qui. Lascia vuoto per nessun limite.</div><input type="number" id="s-over" value="${S.sumOver}" placeholder="nessuno"></div>
+ <div class="f">Livello da mago (dalla scheda)<input type="number" id="s-lv" min="1" max="20" value="${S.char?S.char.wiz:1}"></div>
+ <label class="f" style="grid-template-columns:auto 1fr;align-items:center;gap:10px;font-size:15px;color:var(--txt)"><input type="checkbox" id="s-th" ${S.thralls?'checked':''} style="width:22px;height:22px">Ho Servitori non morti (Scuola di Necromanzia)</label>
+ <div class="mut">Se attivo: i non morti creati con necromanzia hanno <b>+livello da mago</b> PF massimi e <b>+bonus di competenza</b> ai danni con arma. Con livello ${S.char?S.char.wiz:1}: +${S.char?S.char.wiz:1} PF e +${Math.ceil((S.char?S.char.wiz:1)/4)+1} danni. I PF valgono per le nuove evocazioni; quelle già create restano com'erano.</div>
+ <div class="row"><button class="p sp" data-act="set-do">Salva</button><button data-act="close">Annulla</button></div>
+ <div class="mut">I dati restano salvati solo su questo dispositivo/browser. Per spostarli: Esporta / Importa.</div>
+ <div class="row"><button class="sm" data-act="export">Esporta</button><button class="sm" data-act="import">Importa</button></div>
+ <textarea id="s-io" placeholder="Qui compare/si incolla il codice di backup"></textarea>`)}
+
+// --- eventi
+document.addEventListener('change',e=>{if(e.target.id==='gcrit'){S.crit=e.target.checked;render()}if(e.target.id&&e.target.id.startsWith('hs-')){selAtk[e.target.id.slice(3)]=+e.target.value}});
+document.addEventListener('click',e=>{
+ if(e.target.id==='modal'){close();return}
+ const t=e.target.closest('[data-act]');if(!t)return;const d=t.dataset,a=d.act;
+ if(a==='tab'){tab=d.t;render()}
+ else if(a==='close')close();
+ else if(a==='undo'){const h=hist.pop();if(h){Object.assign(S,JSON.parse(h));render();toast('Annullato')}else toast('Niente da annullare')}
+ else if(a==='newround'){S.round++;S.units.forEach(u=>u.acted=false);S.groupActed={};res={};log('— Nuovo round —');render()}
+ else if(a==='atk'){const u=byId(d.id),at=u.atks[+d.i],ex=dmgExpr(at),dm=Math.max(0,rollDice(ex,S.crit));
+  res[u.id]=`<b>${esc(at.n)}</b>: danni <b style="color:var(--acc);font-size:22px">${dm}</b> ${esc(at.t||'')}<div class="mut">${esc(ex)}${S.crit?' (critico)':''}</div>${at.s?`<div class="sv">🛡 ${esc(at.s)}</div>`:''}`;
+  log(`${u.name} ${at.n}: ${dm} danni`);render()}
+ else if(a==='horde-atk'){const g=d.g,m=S.units.filter(u=>u.group===g&&alive(u)),i=+document.getElementById('hs-'+g).value;let nm='',ex='',sv='';
+  const dmgs=m.map(u=>{const at=u.atks[i]||u.atks[0];nm=at.n;ex=dmgExpr(at);sv=at.s||'';return Math.max(0,rollDice(ex,S.crit))});
+  res['g:'+g]={nm,expr:ex,s:sv,crit:S.crit,dmgs,off:dmgs.map(()=>false)};
+  log(`Orda ${g} ${nm}: ${dmgs.reduce((x,y)=>x+y,0)} danni (${m.length} attacchi)`);render()}
+ else if(a==='chip'){const r=res['g:'+d.g];if(r){r.off[+d.k]=!r.off[+d.k];render()}}
+ else if(a==='hp')mHp(d.id);
+ else if(a==='hp-group')mHpG(d.g);
+ else if(a==='q'){const el=$('#amt');el.value=(+el.value||0)+ +d.n}
+ else if(a==='hp-do'){const v=+$('#amt').value;if(!v)return;snap();const u=byId(d.id),h=hurt(u,v*+d.s);log(`${u.name} ${d.s<0?'-':'+'}${v} PF → ${u.hp}/${u.max}`);close();render();if(h)toast(h,6000)}
+ else if(a==='hpg-do'){const v=+$('#amt').value;if(!v)return;snap();let hs=[];S.units.filter(u=>u.group===d.g&&alive(u)).forEach(u=>{const h=hurt(u,v*+d.s);if(h)hs.push(u.name)});log(`Orda ${d.g} ${d.s<0?'-':'+'}${v} PF a tutti`);close();render();if(hs.length)toast('Fortitudine non morta: '+hs.join(', ')+` (TS COS CD ${5+v})`,7000)}
+ else if(a==='revive'){snap();const u=byId(d.id);u.hp=1;render()}
+ else if(a==='done-unit'){const u=byId(d.id);u.acted=!u.acted;render()}
+ else if(a==='done-group'){S.groupActed[d.g]=!S.groupActed[d.g];render()}
+ else if(a==='add')mAdd();
+ else if(a==='tpl'){selTpl=d.k;const n=$('#a-n').value,g=$('#a-g').value;mAdd();$('#a-n').value=n;$('#a-g').value=g}
+ else if(a==='add-do'){snap();const T=TEMPLATES.find(x=>x.k===selTpl),n=Math.max(1,Math.min(30,+$('#a-n').value||1));let g=$('#a-g').value.trim();if(!g&&n>1)g=T.plural;
+  const ex=S.units.filter(u=>u.base===T.name).length;
+  for(let i=0;i<n;i++){const mx=T.hp+ +S.hpBonus;S.units.push({id:uid(),base:T.name,name:`${T.name} ${ex+i+1}`,e:T.e,group:g,ac:T.ac,max:mx,hp:mx,speed:T.speed,fort:!!T.fort,atks:JSON.parse(JSON.stringify(T.atks)),notes:T.notes,acted:false})}
+  log(`Evocati ${n}× ${T.name}`);close();render()}
+ else if(a==='edit')mEdit(d.id);
+ else if(a==='save-edit'){snap();const u=byId(d.id);u.name=$('#e-name').value||u.name;u.group=$('#e-group').value.trim();u.ac=+$('#e-ac').value||0;u.max=Math.max(1,+$('#e-max').value||1);u.hp=Math.max(0,Math.min(u.max,+$('#e-hp').value));u.speed=$('#e-sp').value;u.notes=$('#e-notes').value;
+  const at=$('#e-atks').value.split('\n').map(l=>l.split('|')).filter(p=>p[0].trim()).map(p=>{const o=(u.atks.find(x=>x.n===p[0].trim())||{});return{n:p[0].trim(),b:+p[1]||0,d:(p[2]||'1d6').trim(),t:(p[3]||'').trim(),s:(p[4]||'').trim(),w:o.w}});if(at.length)u.atks=at;close();render()}
+ else if(a==='del'){snap();S.units=S.units.filter(u=>u.id!==d.id);render()}
+ else if(a==='clear-dead'){snap();S.units=S.units.filter(alive);render()}
+ else if(a==='clear-all'){if(t.dataset.sure){snap();S.units=[];res={};render()}else{t.dataset.sure=1;t.textContent='Sicuro? Tocca ancora'}}
+ else if(a==='clear-log'){S.log=[];render()}
+ else if(a==='settings')mSet();
+ else if(a==='set-do'){{const lv=Math.max(1,Math.min(20,+$('#s-lv').value||1));S.char=Object.assign(S.char||{name:'',sub:''},{wiz:lv,total:lv,prof:Math.ceil(lv/4)+1});S.thralls=$('#s-th').checked;S.hpBonus=S.thralls?lv:0;S.dmgBonus=S.thralls?S.char.prof:0}S.sumOver=$('#s-over').value;close();render()}
+ else if(a==='export'){$('#s-io').value=JSON.stringify(S)}
+ else if(a==='import'){try{const o=JSON.parse($('#s-io').value);if(!Array.isArray(o.units))throw 0;snap();Object.assign(S,o);close();render();toast('Importato')}catch(x){toast('Codice non valido')}}
+});
+render();
+</script>
+</body>
+</html>
