@@ -2,6 +2,8 @@
 
 Gestore di non morti per D&D 5e, pensato per telefono e tablet. Serve a chi gioca un negromante e deve tenere sotto controllo una squadra di scheletri, zombi e altri non morti, singoli o in orda.
 
+**Apri l'app:** https://panzadabira.github.io/necro-command/
+
 È un'unica pagina (`index.html`), senza dipendenze e senza server: funziona anche aprendola da file.
 
 ## Cosa fa
@@ -15,7 +17,7 @@ Gestore di non morti per D&D 5e, pensato per telefono e tablet. Serve a chi gioc
 
 ## Come si usa
 
-Apri `index.html` in un browser. Se pubblichi il repo con GitHub Pages (Settings → Pages → Deploy from a branch → `main`, cartella `/`), avrai un link da aprire da telefono o tablet.
+Apri il link qui sopra da telefono o tablet, oppure apri `index.html` in un browser. Il sito è pubblicato con GitHub Pages dal ramo `main`.
 
 I dati si salvano nel browser del dispositivo (`localStorage`). Per spostarli su un altro dispositivo usa Esporta e Importa in ⚙.
 
