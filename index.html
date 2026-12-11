@@ -95,7 +95,20 @@ const KEY='necro-cmd-v1';
 // Valori iniziali: Mago 7, Scuola di Necromanzia, Servitori non morti (+7 PF max, +3 danni arma). Modificabili in ⚙
 let S={units:[],round:1,crit:false,thralls:true,dmgBonus:3,hpBonus:7,groupActed:{},log:[],char:{name:'',total:7,wiz:7,sub:'Scuola di Necromanzia',prof:3},sumSlot:3,sumExtra:1,sumOver:''};
 const maxSum=()=>S.sumOver!==''&&S.sumOver!=null?+S.sumOver:null;
-const sumBanner=()=>{const n=S.units.filter(u=>u.hp>0).length,m=maxSum(),over=m!=null&&n>m;return`<div class="card" style="grid-column:1/-1;${over?'border-color:var(--bad)':''}"><div class="row"><span class="title">Evocati vivi: <span style="color:${over?'var(--bad)':'var(--acc)'}">${n}${m!=null?' / '+m:''}</span></span><span class="sp"></span>${S.char?`<span class="tag">${esc(S.char.name||'PG')} · Mago ${S.char.wiz}</span>`:''}</div>${S.thralls?`<div class="mut">⚡ Servitori non morti attivi: <b>+${S.hpBonus} PF</b> massimi alla creazione · <b>+${S.dmgBonus}</b> ai danni con arma</div>`:''}${over?`<div class="mut" style="color:var(--bad)">${n-m} oltre il limite che hai impostato.</div>`:''}</div>`};
+const SLOTS={1:[2],2:[3],3:[4,2],4:[4,3],5:[4,3,2],6:[4,3,3],7:[4,3,3,1],8:[4,3,3,2],9:[4,3,3,3,1],10:[4,3,3,3,2],11:[4,3,3,3,2,1],12:[4,3,3,3,2,1],13:[4,3,3,3,2,1,1],14:[4,3,3,3,2,1,1],15:[4,3,3,3,2,1,1,1],16:[4,3,3,3,2,1,1,1],17:[4,3,3,3,2,1,1,1,1],18:[4,3,3,3,3,1,1,1,1],19:[4,3,3,3,3,2,1,1,1],20:[4,3,3,3,3,2,2,1,1]};
+if(!S.char)S.char={name:'',total:7,wiz:7,sub:'',prof:3};
+const wizLv=()=>S.char.wiz;
+const thrallsOn=()=>!!S.thralls&&wizLv()>=6;
+function applyThralls(){const lv=wizLv();S.char.total=lv;S.char.prof=Math.ceil(lv/4)+1;S.hpBonus=thrallsOn()?lv:0;S.dmgBonus=thrallsOn()?S.char.prof:0}
+const adCount=slot=>1+2*(slot-3)+(thrallsOn()?1:0);
+const sumBanner=()=>{const n=S.units.filter(u=>u.hp>0).length,m=maxSum(),over=m!=null&&n>m,lv=wizLv(),sl=SLOTS[lv],top=sl.length;
+ const ad=top>=3?Array.from({length:top-2},(_,i)=>`<b>${i+3}°</b> → ${adCount(i+3)}`).join(' · '):'serve uno slot di 3° livello (mago 5)';
+ return`<div class="card" style="grid-column:1/-1;${over?'border-color:var(--bad)':''}">
+ <div class="row"><span class="title">🧙 Mago</span><button class="sm" data-act="lv" data-d="-1" aria-label="Scendi di livello">−</button><span class="hp" style="min-width:34px;text-align:center">${lv}</span><button class="sm" data-act="lv" data-d="1" aria-label="Sali di livello">+</button><span class="tag">Competenza +${S.char.prof}</span><span class="sp"></span><span style="text-align:right"><span class="mut">Sotto controllo</span><br><span class="hp" style="color:${over?'var(--bad)':'var(--acc)'}">${n}${m!=null?' / '+m:''}</span></span></div>
+ <div class="chips">${sl.map((c,i)=>`<span class="tag">${i+1}° ×${c}</span>`).join('')}</div>
+ <div class="mut">Animate Dead, creature per lancio: ${ad}</div>
+ ${thrallsOn()?`<div class="mut">⚡ Servitori non morti: <b>+1 cadavere</b> per lancio · <b>+${S.hpBonus} PF</b> massimi · <b>+${S.dmgBonus}</b> ai danni con arma</div>`:''}
+ ${over?`<div class="mut" style="color:var(--bad)">${n-m} oltre il limite che hai impostato.</div>`:''}</div>`};
 let tab='turn',hist=[],res={},selAtk={};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -188,7 +201,7 @@ function mSet(){modal(`<h2>Impostazioni negromante</h2>
  <div class="f">Limite evocati (opzionale)<div class="mut">Se vuoi un promemoria sul numero massimo, scrivilo qui. Lascia vuoto per nessun limite.</div><input type="number" id="s-over" value="${S.sumOver}" placeholder="nessuno"></div>
  <div class="f">Livello da mago (dalla scheda)<input type="number" id="s-lv" min="1" max="20" value="${S.char?S.char.wiz:1}"></div>
  <label class="f" style="grid-template-columns:auto 1fr;align-items:center;gap:10px;font-size:15px;color:var(--txt)"><input type="checkbox" id="s-th" ${S.thralls?'checked':''} style="width:22px;height:22px">Ho Servitori non morti (Scuola di Necromanzia)</label>
- <div class="mut">Se attivo: i non morti creati con necromanzia hanno <b>+livello da mago</b> PF massimi e <b>+bonus di competenza</b> ai danni con arma. Con livello ${S.char?S.char.wiz:1}: +${S.char?S.char.wiz:1} PF e +${Math.ceil((S.char?S.char.wiz:1)/4)+1} danni. I PF valgono per le nuove evocazioni; quelle già create restano com'erano.</div>
+ <div class="mut">Se attivo (dal livello 6): i non morti creati con necromanzia hanno <b>+livello da mago</b> PF massimi e <b>+bonus di competenza</b> ai danni con arma. Con livello ${S.char?S.char.wiz:1}: +${S.char?S.char.wiz:1} PF e +${Math.ceil((S.char?S.char.wiz:1)/4)+1} danni. I PF valgono per le nuove evocazioni; quelle già create restano com'erano.</div>
  <div class="row"><button class="p sp" data-act="set-do">Salva</button><button data-act="close">Annulla</button></div>
  <div class="mut">I dati restano salvati solo su questo dispositivo/browser. Per spostarli: Esporta / Importa.</div>
  <div class="row"><button class="sm" data-act="export">Esporta</button><button class="sm" data-act="import">Importa</button></div>
@@ -201,6 +214,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-act]');if(!t)return;const d=t.dataset,a=d.act;
  if(a==='tab'){tab=d.t;render()}
  else if(a==='close')close();
+ else if(a==='lv'){S.char.wiz=Math.max(1,Math.min(20,S.char.wiz+ +d.d));applyThralls();render()}
  else if(a==='undo'){const h=hist.pop();if(h){Object.assign(S,JSON.parse(h));render();toast('Annullato')}else toast('Niente da annullare')}
  else if(a==='newround'){S.round++;S.units.forEach(u=>u.acted=false);S.groupActed={};res={};log('— Nuovo round —');render()}
  else if(a==='atk'){const u=byId(d.id),at=u.atks[+d.i],ex=dmgExpr(at),dm=Math.max(0,rollDice(ex,S.crit));
@@ -233,7 +247,7 @@ document.addEventListener('click',e=>{
  else if(a==='clear-all'){if(t.dataset.sure){snap();S.units=[];res={};render()}else{t.dataset.sure=1;t.textContent='Sicuro? Tocca ancora'}}
  else if(a==='clear-log'){S.log=[];render()}
  else if(a==='settings')mSet();
- else if(a==='set-do'){{const lv=Math.max(1,Math.min(20,+$('#s-lv').value||1));S.char=Object.assign(S.char||{name:'',sub:''},{wiz:lv,total:lv,prof:Math.ceil(lv/4)+1});S.thralls=$('#s-th').checked;S.hpBonus=S.thralls?lv:0;S.dmgBonus=S.thralls?S.char.prof:0}S.sumOver=$('#s-over').value;close();render()}
+ else if(a==='set-do'){{const lv=Math.max(1,Math.min(20,+$('#s-lv').value||1));S.char.wiz=lv;S.thralls=$('#s-th').checked;applyThralls()}S.sumOver=$('#s-over').value;close();render()}
  else if(a==='export'){$('#s-io').value=JSON.stringify(S)}
  else if(a==='import'){try{const o=JSON.parse($('#s-io').value);if(!Array.isArray(o.units))throw 0;snap();Object.assign(S,o);close();render();toast('Importato')}catch(x){toast('Codice non valido')}}
 });
