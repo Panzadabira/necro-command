@@ -13,8 +13,6 @@ Gestore di non morti per D&D 5e, pensato per telefono e tablet. Serve a chi gioc
 - **Turni:** round, "Fatto" per ogni unità o orda, registro di tutto ciò che succede.
 - **Annulla**, esporta e importa per fare un backup dei dati.
 
-L'app non tira per colpire e non confronta la CA: quello si fa al tavolo con i dadi veri.
-
 ## Come si usa
 
 Apri `index.html` in un browser. Se pubblichi il repo con GitHub Pages (Settings → Pages → Deploy from a branch → `main`, cartella `/`), avrai un link da aprire da telefono o tablet.
