@@ -109,11 +109,43 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--glow);bo
 .mut b{color:var(--bone)}
 @media(max-width:480px){h1{font-size:15px;letter-spacing:.06em}h1>span:first-child{white-space:nowrap}h1 .row{flex-wrap:nowrap;flex-shrink:0}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* ===== Tema sangue ===== */
+@keyframes aurab{0%,100%{box-shadow:0 0 0 1px #b3223f66,0 0 24px #ff2d5524,inset 0 0 30px #ff2d550f}50%{box-shadow:0 0 0 1px #e0335c99,0 0 38px #ff2d5550,inset 0 0 40px #ff2d551c}}
+@keyframes glowtxtb{0%,100%{text-shadow:0 0 8px #ff5a4d66}50%{text-shadow:0 0 20px #ff5a4dcc}}
+html[data-theme=sangue]{--bg:#0a0405;--card:#1a0b0d;--card2:#2a1115;--line:#4a1a22;--acc:#ff5a4d;--acc2:#d4264a;--bad:#ff2d55;--warn:#ffb347;--bone:#f3dcc8;--glow:#ff5a4d}
+html[data-theme=sangue] body{background:radial-gradient(ellipse 90% 45% at 50% -8%,#5a0d1d 0%,transparent 70%),radial-gradient(ellipse 70% 40% at 105% 105%,#3a0a0a 0%,transparent 70%),#080304}
+html[data-theme=sangue] body::before{background:radial-gradient(40% 30% at 20% 30%,#ff2d5518,transparent 70%),radial-gradient(35% 30% at 80% 70%,#ff7a2e14,transparent 70%)}
+html[data-theme=sangue] header{background:linear-gradient(#080304f2 82%,#08030400)}
+html[data-theme=sangue] h1 span.s{background:linear-gradient(90deg,#ffe3d4,#ff5a4d 45%,#a1122e);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 10px #ff2d5566)}
+html[data-theme=sangue] .card{background:linear-gradient(165deg,#241014f2,#150a0cf2);border-color:#5a1f2b}
+html[data-theme=sangue] .card.horde{border-color:#b3223f;background:linear-gradient(160deg,#35101cf2,#1a090ee6);animation:aurab 5s ease-in-out infinite}
+html[data-theme=sangue] .card.horde .title{color:#ffd9d0}
+html[data-theme=sangue] .hp{text-shadow:0 0 12px #ff5a4d55}
+html[data-theme=sangue] .tag{background:linear-gradient(#4a1620,#35101a);border-color:#7a2433;color:#ffd0c8}
+html[data-theme=sangue] .card.horde .tag:first-of-type{background:linear-gradient(#e0335c,#a1122e);border-color:#ff8aa0;color:#fff;box-shadow:0 0 14px #ff2d5588}
+html[data-theme=sangue] button{border-color:#6a2431;background:linear-gradient(#3a161e,#26101a)}
+html[data-theme=sangue] button.p{background:linear-gradient(#ff9a7a,#e0332f);color:#1a0405;border-color:#ffb9a6;box-shadow:0 0 18px #ff5a4d66,inset 0 1px 0 #fff8;text-shadow:0 1px 0 #fff4}
+html[data-theme=sangue] button.v{background:linear-gradient(#ff5a7d,#a1122e);color:#fff;border-color:#ff9ab0;box-shadow:0 0 16px #ff2d5566,inset 0 1px 0 #fff6}
+html[data-theme=sangue] button.d{background:linear-gradient(#2a0a10,#1a060a);border-color:#8a2f47;color:#ffb3bd}
+html[data-theme=sangue] .bar{border-color:#5a1f2b}
+html[data-theme=sangue] .bar i{box-shadow:0 0 12px #ff5a4d77,inset 0 2px 0 #ffffff44}
+html[data-theme=sangue] .chip{background:linear-gradient(#34131b,#220d13);border-color:#7a2433;box-shadow:0 0 10px #ff2d5518}
+html[data-theme=sangue] .res{background:linear-gradient(160deg,#2e0f15,#1c0a0e);border-color:#a1243a;box-shadow:0 0 22px #ff2d5524,inset 0 0 18px #ff2d5510}
+html[data-theme=sangue] .res b[style*="font-size:22px"],html[data-theme=sangue] .res b[style*="font-size: 22px"]{text-shadow:0 0 14px #ff5a4dcc;animation:glowtxtb 2.4s ease-in-out infinite}
+html[data-theme=sangue] .r{background:#2e1216;color:#ffb3a6;border-color:#a1243a}
+html[data-theme=sangue] .r.h{box-shadow:0 0 10px #ff5a4d44}
+html[data-theme=sangue] nav{background:linear-gradient(#10060af2,#080304f5);border-top-color:#5a1f2b}
+html[data-theme=sangue] nav button.on{text-shadow:0 0 12px #ff5a4daa;background:linear-gradient(#ff5a4d18,transparent)}
+html[data-theme=sangue] .sheet{background:linear-gradient(170deg,#32101a,#170a0e);border-color:#a1243a;box-shadow:0 -10px 50px #ff2d5533}
+html[data-theme=sangue] .tpl button.on{box-shadow:0 0 16px #ff5a4d66;border-color:var(--glow);background:#3a121a}
+html[data-theme=sangue] input,html[data-theme=sangue] select,html[data-theme=sangue] textarea{border-color:#6a2431;background:#0d0507}
+html[data-theme=sangue] input:focus,html[data-theme=sangue] select:focus,html[data-theme=sangue] textarea:focus{box-shadow:0 0 0 2px #ff5a4d44}
 </style>
 </head>
 <body>
 <header>
-  <h1><span>☠ <span class="s">Necro Command</span></span><span class="row"><button class="sm" data-act="undo" title="Annulla">↶</button><button class="sm" data-act="settings">⚙</button></span></h1>
+  <h1><span>☠ <span class="s">Necro Command</span></span><span class="row"><button class="sm" data-act="undo" title="Annulla">↶</button><button class="sm" data-act="theme-toggle" title="Cambia tema" aria-label="Cambia tema">🩸</button><button class="sm" data-act="settings">⚙</button></span></h1>
   <div class="bar-top" id="topbar"></div>
 </header>
 <main id="app"></main>
@@ -140,7 +172,7 @@ const TEMPLATES=[
 ];
 const KEY='necro-cmd-v1';
 // Valori iniziali: Mago 7, Scuola di Necromanzia, Servitori non morti (+7 PF max, +3 danni arma). Modificabili in ⚙
-let S={units:[],round:1,crit:false,thralls:true,dmgBonus:3,hpBonus:7,groupActed:{},log:[],char:{name:'',total:7,wiz:7,sub:'Scuola di Necromanzia',prof:3},sumSlot:3,sumExtra:1,sumOver:''};
+let S={units:[],round:1,theme:'sangue',crit:false,thralls:true,dmgBonus:3,hpBonus:7,groupActed:{},log:[],char:{name:'',total:7,wiz:7,sub:'Scuola di Necromanzia',prof:3},sumSlot:3,sumExtra:1,sumOver:''};
 const maxSum=()=>S.sumOver!==''&&S.sumOver!=null?+S.sumOver:null;
 const SLOTS={1:[2],2:[3],3:[4,2],4:[4,3],5:[4,3,2],6:[4,3,3],7:[4,3,3,1],8:[4,3,3,2],9:[4,3,3,3,1],10:[4,3,3,3,2],11:[4,3,3,3,2,1],12:[4,3,3,3,2,1],13:[4,3,3,3,2,1,1],14:[4,3,3,3,2,1,1],15:[4,3,3,3,2,1,1,1],16:[4,3,3,3,2,1,1,1],17:[4,3,3,3,2,1,1,1,1],18:[4,3,3,3,3,1,1,1,1],19:[4,3,3,3,3,2,1,1,1],20:[4,3,3,3,3,2,2,1,1]};
 if(!S.char)S.char={name:'',total:7,wiz:7,sub:'',prof:3};
@@ -159,6 +191,8 @@ const sumBanner=()=>{const n=S.units.filter(u=>u.hp>0).length,m=maxSum(),over=m!
 let tab='turn',hist=[],res={},selAtk={};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function setTheme(t){S.theme=t==='cripta'?'cripta':'sangue';document.documentElement.dataset.theme=S.theme;save()}
+setTheme(S.theme);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -245,6 +279,7 @@ function mEdit(id){const u=byId(id),at=u.atks.map(a=>`${a.n}|${a.b}|${a.d}|${a.t
  <div class="f">Note<input id="e-notes" value="${esc(u.notes||'')}"></div>
  <div class="row"><button class="p sp" data-act="save-edit" data-id="${id}">Salva</button><button data-act="close">Annulla</button></div>`)}
 function mSet(){modal(`<h2>Impostazioni negromante</h2>
+ <div class="f">Tema<div class="row"><button class="sm ${S.theme==='cripta'?'p':''}" data-act="theme" data-t="cripta">🌿 Cripta</button><button class="sm ${S.theme!=='cripta'?'p':''}" data-act="theme" data-t="sangue">🩸 Sangue</button></div></div>
  <div class="f">Limite evocati (opzionale)<div class="mut">Se vuoi un promemoria sul numero massimo, scrivilo qui. Lascia vuoto per nessun limite.</div><input type="number" id="s-over" value="${S.sumOver}" placeholder="nessuno"></div>
  <div class="f">Livello da mago (dalla scheda)<input type="number" id="s-lv" min="1" max="20" value="${S.char?S.char.wiz:1}"></div>
  <label class="f" style="grid-template-columns:auto 1fr;align-items:center;gap:10px;font-size:15px;color:var(--txt)"><input type="checkbox" id="s-th" ${S.thralls?'checked':''} style="width:22px;height:22px">Ho Servitori non morti (Scuola di Necromanzia)</label>
@@ -261,6 +296,8 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-act]');if(!t)return;const d=t.dataset,a=d.act;
  if(a==='tab'){tab=d.t;render()}
  else if(a==='close')close();
+ else if(a==='theme'){setTheme(d.t);mSet()}
+ else if(a==='theme-toggle'){setTheme(S.theme==='sangue'?'cripta':'sangue');toast(S.theme==='sangue'?'Tema Sangue 🩸':'Tema Cripta 🌿',1500)}
  else if(a==='lv'){S.char.wiz=Math.max(1,Math.min(20,S.char.wiz+ +d.d));applyThralls();render()}
  else if(a==='undo'){const h=hist.pop();if(h){Object.assign(S,JSON.parse(h));render();toast('Annullato')}else toast('Niente da annullare')}
  else if(a==='newround'){S.round++;S.units.forEach(u=>u.acted=false);S.groupActed={};res={};log('— Nuovo round —');render()}
