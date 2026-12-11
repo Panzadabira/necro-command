@@ -1,4 +1,4 @@
-# Necro Command
+# Necro Orde
 
 Gestore di non morti per D&D 5e, pensato per telefono e tablet. Serve a chi gioca un negromante e deve tenere sotto controllo una squadra di scheletri, zombi e altri non morti, singoli o in orda.
 
