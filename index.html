@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Necro Command – Gestore non morti</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0f0d14;--card:#1a1724;--card2:#231f31;--line:#332d47;--txt:#e9e6f2;--mut:#9b94b3;--acc:#7CFC9A;--acc2:#b57cff;--bad:#ff6b7a;--warn:#ffcf5a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -62,6 +63,52 @@ nav button.on{color:var(--acc);font-weight:700}
 .tpl button.on{border-color:var(--acc);background:#16301f}
 .log div{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));background:#2b2150;border:1px solid var(--acc2);padding:10px 14px;border-radius:12px;z-index:20;display:none;max-width:90vw}
+
+/* ===== Tema epico ===== */
+:root{--bone:#efe6d2;--glow:#7CFC9A;--arc:#b57cff;--blood:#ff4d6a}
+body{background:radial-gradient(ellipse 90% 45% at 50% -8%,#34185f 0%,transparent 70%),radial-gradient(ellipse 70% 40% at 105% 105%,#0d3a24 0%,transparent 70%),#08060d;background-attachment:fixed}
+body::before{content:'';position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 30% at 20% 30%,#7CFC9A14,transparent 70%),radial-gradient(35% 30% at 80% 70%,#b57cff18,transparent 70%);animation:fog 22s ease-in-out infinite alternate}
+@keyframes fog{from{transform:translate3d(-4%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.15)}}
+@keyframes pop{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+@keyframes aura{0%,100%{box-shadow:0 0 0 1px #6b4bb544,0 0 22px #b57cff22,inset 0 0 30px #b57cff0f}50%{box-shadow:0 0 0 1px #8a63e888,0 0 34px #b57cff44,inset 0 0 38px #b57cff1a}}
+@keyframes glowtxt{0%,100%{text-shadow:0 0 8px #7CFC9A66}50%{text-shadow:0 0 18px #7CFC9Acc}}
+header{background:linear-gradient(#08060df2 82%,#08060d00);backdrop-filter:blur(6px)}
+h1{font-family:'Cinzel','Cinzel Decorative',Georgia,'Times New Roman',serif;font-size:21px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+h1 span.s{background:linear-gradient(90deg,#d9ffe4,#7CFC9A 45%,#b57cff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #7CFC9A55)}
+.card{background:linear-gradient(165deg,#1d1829f2,#120f1bf2);border:1px solid #3a2f58;border-radius:18px;box-shadow:0 6px 24px #0009,inset 0 1px 0 #ffffff0d}
+.card.horde{border-color:#6b4bb5;background:linear-gradient(160deg,#261a44f2,#14101fe6);animation:aura 5s ease-in-out infinite}
+.card.horde .title{color:#e6d8ff}
+.title{font-family:'Cinzel',Georgia,serif;letter-spacing:.04em;color:var(--bone)}
+.hp{text-shadow:0 0 12px #7CFC9A44;font-variant-numeric:tabular-nums}
+.tag{background:linear-gradient(#352b55,#271f40);border:1px solid #4d3f7a;color:#e0d4ff}
+.card.horde .tag:first-of-type{background:linear-gradient(#6a3fd0,#4a2a9c);border-color:#a47cff;color:#fff;letter-spacing:.12em;box-shadow:0 0 12px #8a63e888;font-weight:700}
+button{border:1px solid #473b70;background:linear-gradient(#2d2548,#211a38);transition:transform .08s,box-shadow .15s,filter .15s}
+button:hover{filter:brightness(1.12)}
+button.p{background:linear-gradient(#a4ffbd,#5fe38a);color:#06150c;border-color:#b9ffd0;box-shadow:0 0 18px #7CFC9A55,inset 0 1px 0 #fff8;text-shadow:0 1px 0 #fff6}
+button.v{background:linear-gradient(#c79bff,#8f57e8);color:#12062a;border-color:#dcc2ff;box-shadow:0 0 16px #b57cff66,inset 0 1px 0 #fff7}
+button.d{background:linear-gradient(#4a1824,#33101a);border-color:#8a2f47;color:#ffc2cd;box-shadow:0 0 12px #ff4d6a22}
+button.p:active,button.v:active{box-shadow:0 0 6px #fff4}
+.bar{height:13px;background:#07050b;border:1px solid #3a2f58;box-shadow:inset 0 2px 6px #000b}
+.bar i{border-radius:99px;box-shadow:0 0 12px #7CFC9A77,inset 0 2px 0 #ffffff44;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.chip{background:linear-gradient(#2a2145,#1c1630);border:1px solid #4d3f7a;box-shadow:0 0 10px #b57cff1a}
+.chip.x{filter:grayscale(1);box-shadow:none}
+.card.dead{filter:grayscale(.85) brightness(.8)}
+.res{background:linear-gradient(160deg,#0f2a1a,#0a1b12);border:1px solid #2f7a4a;box-shadow:0 0 22px #7CFC9A22,inset 0 0 18px #7CFC9A10;animation:pop .28s ease-out}
+.res b[style*="font-size:22px"],.res b[style*="font-size: 22px"]{text-shadow:0 0 14px #7CFC9Acc;animation:glowtxt 2.4s ease-in-out infinite;font-family:'Cinzel',Georgia,serif;font-size:28px!important}
+.r{background:#1d2a21;color:#9dffb8;border:1px solid #2f7a4a}
+.r.h{box-shadow:0 0 10px #7CFC9A33}
+.sv{background:linear-gradient(90deg,#3a2a06,#241a05);border-left:3px solid #ffcf5a;border-radius:6px;color:#ffe29a;box-shadow:0 0 14px #ffcf5a14}
+nav{background:linear-gradient(#0b0814ee,#06040bf5);border-top:1px solid #3a2f58;box-shadow:0 -8px 24px #000a}
+nav button{background:none;box-shadow:none;border:0}
+nav button.on{color:var(--glow);text-shadow:0 0 12px #7CFC9A99;background:linear-gradient(#7CFC9A14,transparent)}
+.sheet{background:linear-gradient(170deg,#241b3c,#140f22);border:1px solid #5a47a0;box-shadow:0 -10px 50px #b57cff33}
+#modal{backdrop-filter:blur(3px)}
+.tpl button.on{box-shadow:0 0 16px #7CFC9A55;border-color:var(--glow)}
+input,select,textarea{border-color:#473b70;background:#0c0916}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--glow);box-shadow:0 0 0 2px #7CFC9A33}
+.mut b{color:var(--bone)}
+@media(max-width:480px){h1{font-size:15px;letter-spacing:.06em}h1>span:first-child{white-space:nowrap}h1 .row{flex-wrap:nowrap;flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
